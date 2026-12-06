@@ -10,13 +10,18 @@
   --bg-card: #ffffff;
   --bg-card-hover: #f5f8fc;
 
-  --text-primary: #102544;
-  --text-secondary: #69768c;
+  /* CORRECTION : Textes légèrement assombris pour une meilleure lisibilité sur fond clair */
+  --text-primary: #0d1f38;
+  --text-secondary: #4b5a75;
 
   --border-color: #dde3ec;
 
-  --accent: #ff7a00;
-  --accent-soft: #f7ebe3;
+  /* --- COULEURS DU LOGO --- */
+  --accent: #002D91; /* Bleu foncé du logo */
+  --accent-soft: #E6EFFF; /* Bleu très clair pour les fonds/survols */
+
+  --accent-red: #E30613; /* Rouge du logo */
+  --accent-red-soft: #FCE8E9;
 
   --navbar-gradient:
     linear-gradient(
@@ -40,12 +45,18 @@
   --bg-card-hover: #263754;
 
   --text-primary: #ffffff;
-  --text-secondary: #b7c1d5;
+  --text-secondary: #c5d0e6; /* Légèrement éclairci pour plus de douceur */
 
   --border-color: #2c3d5f;
 
-  --accent: #ff7a00;
-  --accent-soft: rgba(255,122,0,.15);
+  /* --- COULEURS DU LOGO ADAPTÉES AU FOND SOMBRE --- */
+  /* CORRECTION MAJEURE : On utilise un bleu plus lumineux pour que les textes (liens, catégories) ressortent bien sur le fond bleu nuit */
+  --accent: #5C81FF;
+  --accent-soft: rgba(92, 129, 255, 0.15);
+
+  /* Rouge légèrement éclairci pour être visible sur fond sombre */
+  --accent-red: #FF3B44;
+  --accent-red-soft: rgba(255, 59, 68, 0.15);
 
   --navbar-gradient:
     linear-gradient(

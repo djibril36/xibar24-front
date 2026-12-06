@@ -1,7 +1,9 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef, DestroyRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Article, Auteur } from '../../core/models/article.model';
+import { ArticleService } from '../../core/services/article';
 
 @Component({
   selector: 'app-article',
@@ -12,73 +14,31 @@ import { Article, Auteur } from '../../core/models/article.model';
 })
 export class ArticleComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly articleService = inject(ArticleService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   article: Article | null = null;
+  similarArticles: Article[] = [];
   isLoading = true;
 
-  private readonly demoArticles: Article[] = [
-    {
-      id: 1,
-      titre: 'Inflation persistante : le pouvoir d’achat sous pression',
-      resume: 'Malgré un ralentissement annoncé, les ménages ressentent toujours une forte hausse des prix sur les produits essentiels.',
-      image: '/assets/images/inflation.png',
-      contenu: `
-        <p>La situation économique mondiale continue de peser sur le quotidien des ménages. Si les institutions internationales annoncent une légère décrue de l'inflation pour le second semestre, la réalité sur le terrain reste contrastée.</p>
-        <p>Les produits de première nécessité, notamment l'alimentaire et l'énergie, enregistrent des hausses qui érodent directement le pouvoir d'achat.</p>
-        <h3>Quelles solutions ?</h3>
-        <p>Les économistes suggèrent une augmentation des salaires indexée sur l'inflation, ainsi qu'un contrôle plus strict des marges des distributeurs.</p>
-      `,
-      categorie: { nom: 'Économie', slug: 'economie' },
-      sousCategorie: 'Finance',
-      date: '2026-10-16',
-      datePublication: '2026-10-16',
-      choixRedaction: true,
-      auteur: { nom: 'Amadou Diallo', role: 'Journaliste Économie', avatar: 'https://i.pravatar.cc/150?u=amadou' },
-      priorite: null, format: null, createdAt: '', updatedAt: '', publishedAt: ''
-    },
-    {
-      id: 2,
-      titre: 'Marché de l’emploi : les secteurs qui recrutent en 2026',
-      resume: 'Santé, numérique et transition écologique restent les moteurs du recrutement malgré un contexte économique incertain.',
-      image: '/assets/images/emploi.jpg',
-      contenu: '<p>Le marché du travail connaît une profonde mutation. La transition écologique crée de nouveaux besoins...</p>',
-      categorie: { nom: 'Économie', slug: 'economie' },
-      sousCategorie: 'Emploi',
-      date: '2026-10-16',
-      datePublication: '2026-10-16',
-      choixRedaction: false,
-      auteur: 'La Rédaction',
-      priorite: null, format: null, createdAt: '', updatedAt: '', publishedAt: ''
-    },
-    {
-      id: 4,
-      titre: 'Sommet de l’Union africaine : sécurité et commerce au menu',
-      resume: 'Les chefs d’État réunis à Addis-Abeba tentent d’accélérer la mise en œuvre de la ZLECAf.',
-      image: '/assets/images/sommet-ua.jpeg',
-      contenu: '<p>Le sommet de l\'Union africaine s\'est ouvert ce matin. Au programme : la paix et le commerce intra-africain...</p>',
-      categorie: { nom: 'Afrique', slug: 'afrique' },
-      sousCategorie: 'Politique',
-      date: '2026-10-15',
-      datePublication: '2026-10-15',
-      choixRedaction: false,
-      auteur: null,
-      priorite: null, format: null, createdAt: '', updatedAt: '', publishedAt: ''
-    }
-  ];
-
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
-      this.loadArticle(id);
-    });
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        const id = params.get('id');
+        if (id) {
+          this.loadArticle(Number(id));
+        } else {
+          this.isLoading = false;
+        }
+      });
   }
 
   isAuteurObjet(auteur: any): auteur is Auteur {
     return auteur !== null && typeof auteur === 'object' && 'nom' in auteur;
   }
 
-  // ✅ Voici la méthode qui manquait
   getImageUrl(image: any): string {
     if (typeof image === 'string') return image;
     if (image?.url) return image.url;
@@ -88,18 +48,40 @@ export class ArticleComponent implements OnInit {
     return '/assets/images/article-placeholder.jpg';
   }
 
-  private loadArticle(id: string | null): void {
+  private loadArticle(id: number): void {
     this.isLoading = true;
 
-    setTimeout(() => {
-      const articleId = Number(id);
-      const foundArticle = this.demoArticles.find(a => a.id === articleId);
+    this.articleService.getArticleById(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (foundArticle) => {
+          this.article = foundArticle || null;
+          this.isLoading = false;
 
-      this.article = foundArticle || null;
-      this.isLoading = false;
+          if (this.article && this.article.categorie) {
+            this.loadSimilarArticles(this.article.categorie.slug, this.article.id);
+          }
 
-      this.cdr.markForCheck();
-      this.cdr.detectChanges();
-    }, 1000);
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Erreur chargement article', err);
+          this.isLoading = false;
+        }
+      });
+  }
+
+  // 👇 Nouvelle méthode pour charger les articles similaires
+  private loadSimilarArticles(categorySlug: string, currentArticleId: number): void {
+    this.articleService.getArticlesByCategory(categorySlug)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(articles => {
+        // On filtre pour ne pas afficher l'article en cours et on prend les 3 premiers
+        this.similarArticles = articles
+          .filter(a => a.id !== currentArticleId)
+          .slice(0, 3);
+
+        this.cdr.detectChanges();
+      });
   }
 }

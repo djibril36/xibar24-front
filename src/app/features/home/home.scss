@@ -1,14 +1,12 @@
 :host {
-  --bg-card: #1f2937; /* Fond des cartes */
-  --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --accent: #7499ec; /* Bleu pastel */
-  --accent-hover: #5a82d6;
+  /* SUPPRIMÉ : On ne redéfinit plus les couleurs ici.
+     On laisse le composant hériter des variables globales (--bg-card, --text-primary, etc.) */
+
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
 
   display: block;
-  background-color: var(--bg-main);
-  color: var(--text-main);
+  background-color: var(--bg-primary); /* Utilise la variable globale */
+  color: var(--text-primary); /* Utilise la variable globale */
   font-family: var(--font-main);
   min-height: 100vh;
   padding-bottom: 80px;
@@ -28,7 +26,7 @@
   align-items: center;
   gap: 10px;
   letter-spacing: -0.5px;
-  color: #5a82d6 !important;
+  color: var(--accent); /* Remplace le #5a82d6 fixe */
 }
 
 /* --- 2. BANNIÈRE SLOGAN --- */
@@ -37,14 +35,15 @@
   margin: 40px auto 0;
   padding: 40px 20px;
   text-align: center;
-  background: linear-gradient(135deg, rgba(116, 153, 236, 0.1) 0%, rgba(20, 25, 37, 1) 100%);
-  border-top: 1px solid rgba(116, 153, 236, 0.2);
-  border-bottom: 1px solid rgba(116, 153, 236, 0.2);
+  /* Utilisation de l'accent soft pour le dégradé, s'adapte au thème */
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-secondary) 100%);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 
   .slogan-title {
     font-size: 3rem;
     font-weight: 900;
-    color: var(--accent);
+    color: var(--accent); /* S'adapte au bleu du thème */
     margin: 0 0 10px 0;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -52,7 +51,7 @@
 
   .slogan-subtitle {
     font-size: 1.2rem;
-    color: var(--text-muted);
+    color: var(--text-secondary); /* Remplace le texte muted */
     margin: 0;
     font-weight: 500;
     font-style: italic;
@@ -75,8 +74,8 @@
     .card-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
     .card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); }
     .card-content { position: absolute; bottom: 0; padding: 16px; z-index: 2; }
-    .badge { background: var(--accent); color: white; font-size: 0.65rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
-    .title { color: white; font-size: 1rem; font-weight: 700; margin: 8px 0 0 0; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .badge { background: var(--accent); color: #ffffff; font-size: 0.65rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .title { color: #ffffff; font-size: 1rem; font-weight: 700; margin: 8px 0 0 0; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     &:hover .card-image { transform: scale(1.05); }
   }
@@ -91,7 +90,7 @@
     cursor: pointer;
     .image-wrapper { aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
     img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-    .minute-title { font-size: 1.15rem; font-weight: 700; line-height: 1.4; margin: 0; transition: color 0.2s; }
+    .minute-title { font-size: 1.15rem; font-weight: 700; line-height: 1.4; margin: 0; transition: color 0.2s; color: var(--text-primary); }
     &:hover img { transform: scale(1.04); }
     &:hover .minute-title { color: var(--accent); }
   }
@@ -103,8 +102,8 @@
   flex-direction: column;
   align-items: center;
 
-  .ad-label { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 8px; align-self: flex-start; }
-  .ad-banner { width: 100%; max-width: 970px; height: 250px; border-radius: 12px; overflow: hidden; background: var(--bg-card); }
+  .ad-label { color: var(--text-secondary); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 8px; align-self: flex-start; }
+  .ad-banner { width: 100%; max-width: 970px; height: 250px; border-radius: 12px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-color); }
   img { width: 100%; height: 100%; object-fit: cover; }
 }
 
@@ -117,22 +116,28 @@
   .news-list-card {
     display: flex;
     gap: 20px;
-    background: var(--bg-card);
+    background: var(--bg-card); /* S'adapte au thème */
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     padding: 12px;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
     cursor: pointer;
 
-    &:hover { background: #2a3546; transform: translateX(5px); }
+    /* On utilise la variable de survol au lieu du #2a3546 fixe */
+    &:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateX(5px);
+    }
 
     .news-img { flex: 0 0 200px; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; }
     img { width: 100%; height: 100%; object-fit: cover; }
 
     .news-info { display: flex; flex-direction: column; justify-content: center; }
     .news-cat { color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-    .news-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 12px 0; }
-    .news-date { color: var(--text-muted); font-size: 0.85rem; }
+    .news-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 12px 0; color: var(--text-primary); }
+    .news-date { color: var(--text-secondary); font-size: 0.85rem; }
   }
 }
 
@@ -141,13 +146,14 @@
   max-width: 800px;
   margin: 80px auto 0;
   padding: 40px;
-  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  /* Dégradé adaptatif selon le thème */
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
   text-align: center;
 
-  h2 { font-size: 2rem; margin: 0 0 12px 0; }
-  p { color: var(--text-muted); margin-bottom: 24px; }
+  h2 { font-size: 2rem; margin: 0 0 12px 0; color: var(--text-primary); }
+  p { color: var(--text-secondary); margin-bottom: 24px; }
 
   .newsletter-form {
     display: flex;
@@ -159,9 +165,9 @@
       flex: 1;
       padding: 14px 20px;
       border-radius: 8px;
-      border: 1px solid #374151;
-      background: #111827;
-      color: white;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary); /* S'adapte au thème */
+      color: var(--text-primary);
       font-size: 1rem;
       outline: none;
 
@@ -173,100 +179,51 @@
       border-radius: 8px;
       border: none;
       background: var(--accent);
-      color: white;
+      color: #ffffff;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: opacity 0.2s, transform 0.2s;
 
-      &:hover { background: var(--accent-hover); }
+      &:hover { opacity: 0.9; transform: translateY(-1px); }
     }
-  }
-}
-
-/* --- RESPONSIVE GLOBAL --- */
-@media (max-width: 1024px) {
-  .essentiel-grid { grid-template-columns: repeat(2, 1fr); }
-  .minutes-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-  .slogan-title { font-size: 2rem; }
-  .essentiel-grid, .minutes-grid { grid-template-columns: 1fr; }
-
-  .latest-news-grid .news-list-card {
-    flex-direction: column;
-    .news-img { flex: 0 0 auto; width: 100%; aspect-ratio: 16/9; }
-  }
-
-  .newsletter-form {
-    flex-direction: column;
-    button { width: 100%; }
   }
 }
 
 /* --- 6. DERNIÈRES ACTUALITÉS & LI GEUNEU FESS --- */
 .news-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr; // 2/3 pour les actus, 1/3 pour la sidebar
+  grid-template-columns: 2fr 1fr; /* 2/3 pour les actus, 1/3 pour la sidebar */
   gap: 40px;
   align-items: start;
-}
-
-/* Colonne de gauche (on garde ton design existant) */
-.latest-news-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  .news-list-card {
-    display: flex;
-    gap: 20px;
-    background: var(--bg-card);
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 12px;
-    transition: transform 0.2s, background 0.2s;
-    cursor: pointer;
-
-    &:hover { background: #2a3546; transform: translateX(5px); }
-
-    .news-img { flex: 0 0 200px; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; }
-    img { width: 100%; height: 100%; object-fit: cover; }
-
-    .news-info { display: flex; flex-direction: column; justify-content: center; }
-    .news-cat { color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-    .news-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 12px 0; line-height: 1.3; }
-    .news-date { color: var(--text-muted); font-size: 0.85rem; }
-  }
 }
 
 /* Colonne de droite : Widget "Li Geuneu Fess" */
 .sidebar-col {
   position: sticky;
-  top: 20px; // Reste fixé quand on scrolle
+  top: 20px;
 }
 
 .hot-news-widget {
   background: var(--bg-card);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid rgba(116, 153, 236, 0.2);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); /* Ombre plus douce */
 
   .sidebar-title {
     font-size: 1.4rem;
     font-weight: 800;
-    color: #fff;
+    color: var(--text-primary); /* Remplace le #fff */
     margin: 0 0 20px 0;
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 2px solid var(--border-color);
     padding-bottom: 16px;
 
     .flame {
       font-size: 1.5rem;
-      animation: pulse 2s infinite; // Petite animation de flamme
+      animation: pulse 2s infinite;
     }
 
     .wolof-title {
@@ -293,7 +250,7 @@
 
     .hot-item {
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border-color);
       cursor: pointer;
 
       &:last-child { border-bottom: none; padding-bottom: 0; }
@@ -310,7 +267,7 @@
       .hot-title {
         font-size: 0.95rem;
         font-weight: 600;
-        color: #e5e7eb;
+        color: var(--text-secondary); /* Remplace le #e5e7eb */
         margin: 0;
         line-height: 1.4;
         transition: color 0.2s;
@@ -325,9 +282,9 @@
   .btn-all-news {
     width: 100%;
     padding: 12px;
-    background: rgba(116, 153, 236, 0.1);
+    background: var(--accent-soft); /* Utilise le fond bleu clair du thème */
     color: var(--accent);
-    border: 1px solid rgba(116, 153, 236, 0.3);
+    border: 1px solid var(--accent);
     border-radius: 8px;
     font-weight: 700;
     cursor: pointer;
@@ -335,7 +292,7 @@
 
     &:hover {
       background: var(--accent);
-      color: white;
+      color: #ffffff;
     }
   }
 }
@@ -349,18 +306,23 @@
 
 /* --- RESPONSIVE GLOBAL --- */
 @media (max-width: 1024px) {
-  .news-layout {
-    grid-template-columns: 1fr; // On passe sur une seule colonne sur tablette
-  }
-
-  .sidebar-col {
-    position: static; // On enlève le sticky
-  }
+  .essentiel-grid { grid-template-columns: repeat(2, 1fr); }
+  .minutes-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-layout { grid-template-columns: 1fr; }
+  .sidebar-col { position: static; }
 }
 
 @media (max-width: 768px) {
+  .slogan-title { font-size: 2rem; }
+  .essentiel-grid, .minutes-grid { grid-template-columns: 1fr; }
+
   .latest-news-grid .news-list-card {
     flex-direction: column;
     .news-img { flex: 0 0 auto; width: 100%; aspect-ratio: 16/9; }
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    button { width: 100%; }
   }
 }

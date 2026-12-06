@@ -27,16 +27,16 @@ export class HomeComponent {
 
   // 3. Les minutes xamlé
   minutesXamle: any[] = [
-    { id: 20, titre: 'Interview – Thierno Samassa : parcours spirituel et héritage d’un guide respecté', image: 'https://picsum.photos/seed/thierno/600/400' },
-    { id: 21, titre: 'Analyse - Santé mentale au Sénégal : briser le silence et les tabous', image: 'https://picsum.photos/seed/sante/600/400' },
-    { id: 22, titre: 'Interview – Foncier au Sénégal : comprendre les causes d’un conflit permanent', image: 'https://picsum.photos/seed/foncier/600/400' }
+    { id: 20, titre: 'Interview – Thierno Samassa : parcours spirituel et héritage d’un guide respecté',  image: 'assets/images/thierno.jpg'},
+    { id: 21, titre: 'Analyse - Santé mentale au Sénégal : briser le silence et les tabous',image: 'assets/images/sante-mentale.png' },
+    { id: 22, titre: 'Interview – Foncier au Sénégal : comprendre les causes d’un conflit permanent', image: 'assets/images/foncier.jpg' }
   ];
 
   // 4. Dernières actualités
   dernieresActus: any[] = [
-    { id: 30, titre: 'Économie : la croissance africaine en hausse', categorie: 'ÉCO', image: 'https://picsum.photos/seed/eco/400/300', date: 'Il y a 2h' },
-    { id: 31, titre: 'Culture : le festival de Dakar bat son plein', categorie: 'CULTURE', image: 'https://picsum.photos/seed/cult/400/300', date: 'Il y a 4h' },
-    { id: 32, titre: 'Politique : nouveaux enjeux diplomatiques', categorie: 'POLITIQUE', image: 'https://picsum.photos/seed/dip/400/300', date: 'Il y a 5h' }
+    { id: 30, titre: 'Économie : la croissance africaine en hausse', categorie: 'ÉCO', image: 'assets/images/eco-afrique.jpg', date: 'Il y a 2h' },
+    { id: 31, titre: 'Culture : le festival de Dakar bat son plein', categorie: 'CULTURE', image: 'assets/images/festival-dakar.jpeg', date: 'Il y a 4h' },
+    { id: 32, titre: 'Politique : nouveaux enjeux diplomatiques', categorie: 'POLITIQUE', image: 'assets/images/enjeu.jpeg', date: 'Il y a 5h' }
   ];
 
     // 5. Fil d'actualité "Li Geuneu Fess" (Sidebar)
