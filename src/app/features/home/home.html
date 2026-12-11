@@ -18,15 +18,17 @@
     <h2 class="section-title"><span class="emoji">📌</span> L'essentiel du jour</h2>
     <div class="essentiel-grid">
       @for (item of essentielArticles; track item.id) {
-        <article class="essentiel-card">
+        <article class="essentiel-card" [routerLink]="['/article', item.id]">
           <img [src]="item.image" [alt]="item.titre" class="card-image" loading="lazy" />
           <div class="card-overlay"></div>
           <div class="card-content">
-            <span class="badge">{{ item.categorie }}</span>
+            <span class="badge">{{ item.categorie.nom | uppercase }}</span>
             <h3 class="title">{{ item.titre }}</h3>
           </div>
-          @if (item.isVideo) {
-            <button class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+          @if (item.format === 'video') {
+            <button class="play-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
           }
         </article>
       }
@@ -46,7 +48,7 @@
     <h2 class="section-title"><span class="emoji">🧠</span> Les minutes xamlé</h2>
     <div class="minutes-grid">
       @for (item of minutesXamle; track item.id) {
-        <article class="minute-card">
+        <article class="minute-card" [routerLink]="['/article', item.id]">
           <div class="image-wrapper">
             <img [src]="item.image" [alt]="item.titre" loading="lazy" />
           </div>
@@ -56,8 +58,7 @@
     </div>
   </section>
 
-  <!-- 6. DERNIÈRES ACTUALITÉS -->
-  <!-- 6. DERNIÈRES ACTUALITÉS & LI GEUNEU FESS -->
+  <!-- 6. DERNIÈRES ACTUALITÉS & CHOIX DE LA RÉDACTION -->
   <section class="section-container">
     <div class="news-layout">
 
@@ -66,21 +67,21 @@
         <h2 class="section-title"><span class="emoji">📰 🔥</span> Dernières actualités</h2>
         <div class="latest-news-grid">
           @for (actu of dernieresActus; track actu.id) {
-            <article class="news-list-card">
+            <article class="news-list-card" [routerLink]="['/article', actu.id]">
               <div class="news-img">
                 <img [src]="actu.image" [alt]="actu.titre" loading="lazy" />
               </div>
               <div class="news-info">
-                <span class="news-cat">{{ actu.categorie }}</span>
+                <span class="news-cat">{{ actu.categorie.nom | uppercase }}</span>
                 <h3 class="news-title">{{ actu.titre }}</h3>
-                <span class="news-date">{{ actu.date }}</span>
+                <span class="news-date">{{ actu.date | date:'dd/MM/yyyy' }}</span>
               </div>
             </article>
           }
         </div>
       </div>
 
-      <!-- Colonne de droite : Li Geuneu Fess -->
+      <!-- Colonne de droite : Choix de la rédaction -->
       <aside class="sidebar-col">
         <div class="hot-news-widget">
           <h2 class="sidebar-title">
@@ -89,13 +90,13 @@
           </h2>
           <ul class="hot-news-list">
             @for (hot of hotNews; track hot.id) {
-              <li class="hot-item">
-                <span class="hot-time">{{ hot.time }}</span>
+              <li class="hot-item" [routerLink]="['/article', hot.id]">
+                <span class="hot-time">{{ hot.date | date:'dd/MM/yyyy' }}</span>
                 <h4 class="hot-title">{{ hot.titre }}</h4>
               </li>
             }
           </ul>
-          <button class="btn-all-news">Voir tout le fil</button>
+          <button class="btn-all-news" type="button">Voir tout le fil</button>
         </div>
       </aside>
 

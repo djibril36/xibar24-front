@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgClass } from '@angular/common'; // Nécessaire pour [ngClass]
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, NgClass], // Ajout des imports nécessaires
-  templateUrl: './footer.html', // ou footer.component.html selon votre nom
+  imports: [RouterLink],
+ templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })
 export class FooterComponent {
@@ -18,4 +17,7 @@ export class FooterComponent {
     { name: 'YouTube', url: 'https://youtube.com/@votre-chaine', class: 'social-yt' },
     { name: 'WhatsApp', url: 'https://wa.me/221000000000', class: 'social-wa' }
   ];
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

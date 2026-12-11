@@ -1,50 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ArticleSliderComponent } from '../../shared/components/article-slider/article-slider';
+import { Article } from '../../core/models/article.model';
+import { ArticleService } from '../../core/services/article';
+
+
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, ArticleSliderComponent],
+  imports: [CommonModule, RouterLink, ArticleSliderComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
+  private readonly articleService = inject(ArticleService);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
-  // 1. Slider Hero
-  articles: any[] = [
-    { id: 1, titre: 'Réforme économique majeure', categorie: 'POLITIQUE', image: 'https://picsum.photos/seed/pol/1200/600' },
-    { id: 2, titre: 'Le Sénégal mise sur l\'intelligence artificielle', categorie: 'TECH', image: 'https://picsum.photos/seed/tech/1200/600' }
-  ];
+  articles: Article[] = [];          // Slider hero
+  essentielArticles: Article[] = []; // L'essentiel du jour
+  minutesXamle: Article[] = [];      // Les minutes xamlé
+  dernieresActus: Article[] = [];    // Dernières actualités
+  hotNews: Article[] = [];           // Choix de la rédaction
 
-  // 2. L'essentiel du jour
-  essentielArticles: any[] = [
-    { id: 10, titre: 'Réforme économique majeure', categorie: 'POLITIQUE', image: 'https://picsum.photos/seed/pol/600/400', isVideo: false },
-    { id: 11, titre: 'Finale historique', categorie: 'SPORT', image: 'https://picsum.photos/seed/caf/600/400', isVideo: false },
-    { id: 12, titre: 'CAN 2025 : Le Sénégal sacré face au Maroc', categorie: 'SPORT', image: 'https://picsum.photos/seed/win/600/400', isVideo: false },
-    { id: 13, titre: 'Lutte sénégalaise : prêt pour un nouveau combat', categorie: 'SPORT', image: 'https://picsum.photos/seed/lutte/600/400', isVideo: true }
-  ];
-
-  // 3. Les minutes xamlé
-  minutesXamle: any[] = [
-    { id: 20, titre: 'Interview – Thierno Samassa : parcours spirituel et héritage d’un guide respecté',  image: 'assets/images/thierno.jpg'},
-    { id: 21, titre: 'Analyse - Santé mentale au Sénégal : briser le silence et les tabous',image: 'assets/images/sante-mentale.png' },
-    { id: 22, titre: 'Interview – Foncier au Sénégal : comprendre les causes d’un conflit permanent', image: 'assets/images/foncier.jpg' }
-  ];
-
-  // 4. Dernières actualités
-  dernieresActus: any[] = [
-    { id: 30, titre: 'Économie : la croissance africaine en hausse', categorie: 'ÉCO', image: 'assets/images/eco-afrique.jpg', date: 'Il y a 2h' },
-    { id: 31, titre: 'Culture : le festival de Dakar bat son plein', categorie: 'CULTURE', image: 'assets/images/festival-dakar.jpeg', date: 'Il y a 4h' },
-    { id: 32, titre: 'Politique : nouveaux enjeux diplomatiques', categorie: 'POLITIQUE', image: 'assets/images/enjeu.jpeg', date: 'Il y a 5h' }
-  ];
-
-    // 5. Fil d'actualité "Li Geuneu Fess" (Sidebar)
-  hotNews: any[] = [
-    { id: 40, titre: 'Le prix du carburant ajusté à la pompe', time: 'Il y a 15 min' },
-    { id: 41, titre: 'Nomination surprise au ministère de l\'Éducation', time: 'Il y a 45 min' },
-    { id: 42, titre: 'Dakar accueille le sommet sur le climat la semaine prochaine', time: 'Il y a 2h' },
-    { id: 43, titre: 'L\'équipe nationale dévoile sa nouvelle liste', time: 'Il y a 3h' },
-    { id: 44, titre: 'Hausse des exportations de poisson ce trimestre', time: 'Il y a 4h' }
-  ];
+  ngOnInit(): void {
+    this.articleService.getHomeData()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: { hero: Article[]; essentiel: Article[]; minutes: Article[]; dernieres: Article[]; hot: Article[]; }) => {
+        this.articles = data.hero;
+        this.essentielArticles = data.essentiel;
+        this.minutesXamle = data.minutes;
+        this.dernieresActus = data.dernieres;
+        this.hotNews = data.hot;
+        this.cdr.detectChanges();
+      });
+  }
 }

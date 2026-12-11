@@ -1,12 +1,12 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
 import { Article, Auteur } from '../../../core/models/article.model';
 
 @Component({
   selector: 'app-article-slider',
   standalone: true,
-  imports: [CommonModule, RouterModule], // ✅
+  imports: [CommonModule, RouterModule, RouterLink],
   templateUrl: './article-slider.html',
   styleUrl: './article-slider.scss'
 })

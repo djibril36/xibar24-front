@@ -6,7 +6,7 @@
 
   <div class="track" #track>
     @for (article of articles; track article.id) {
-      <article class="article-card">
+      <article class="article-card" [routerLink]="['/article', article.id]">
         <!-- Image de fond -->
         <img [src]="imageUrl(article.image)" [alt]="article.titre" class="bg-image" loading="lazy" />
 
@@ -21,7 +21,7 @@
 
           <h2 class="card-title">{{ article.titre }}</h2>
 
-          <a href="javascript:void(0)" class="read-more-link">
+          <a [routerLink]="['/article', article.id]" class="read-more-link" (click)="$event.stopPropagation()">
             Lire l'article <span class="arrow">→</span>
           </a>
         </div>
